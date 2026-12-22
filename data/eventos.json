@@ -1,41 +1,7 @@
 {
  "version": 1,
- "generado": 1797908068890,
+ "generado": 1797948123965,
  "eventos": [
-  {
-   "titulo": "Gran Posada Dinner de Oaxaca Místico",
-   "fecha": "2026-12-21",
-   "fecha_fin": "",
-   "hora": "5:00 pm",
-   "lugar": "Colibrí Restaurant & Bar",
-   "direccion": "",
-   "ciudad": "San Carlos",
-   "costo": "650 pesos por persona",
-   "resumen": "Cena especial de posada presentada por Oaxaca Místico para celebrar la temporada navideña.",
-   "evidencia": "Dec 21",
-   "categoria": "Comida",
-   "fuente": "What's Up San Carlos",
-   "url": "https://whatsupsancarlos.com/events-san-carlos/",
-   "id": "a4eb8373e7fc043c",
-   "creado": 1797907630008
-  },
-  {
-   "titulo": "Yambé Jazz en Tortuga's",
-   "fecha": "2026-12-21",
-   "fecha_fin": "",
-   "hora": "7:00 pm a 10:00 pm",
-   "lugar": "Tortuga's Restaurant & Bistro",
-   "direccion": "",
-   "ciudad": "San Carlos",
-   "costo": "",
-   "resumen": "Música en vivo con Yambé Jazz en la terraza de Tortuga's Restaurant & Bistro.",
-   "evidencia": "Monday: Yambé Jazz, 7pm – 10pm",
-   "categoria": "Música",
-   "fuente": "What's Up San Carlos (boletín semanal)",
-   "url": "https://whatsupsancarlos.com/newsletter",
-   "id": "bc781deae21044ad",
-   "creado": 1797907694647
-  },
   {
    "titulo": "Villa Navideña (Navidad del Pueblo)",
    "fecha": "2026-12-21",
