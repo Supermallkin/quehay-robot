@@ -1,0 +1,38 @@
+name: Robot de Que Hay
+
+on:
+  schedule:
+    # Horas en UTC. Sonora = UTC-7 todo el año.
+    - cron: '7 13 * * *'    # 6:07 am
+    - cron: '7 20 * * *'    # 1:07 pm
+    - cron: '37 0 * * *'    # 5:37 pm
+  workflow_dispatch:         # boton "Run workflow" para correrlo a mano
+
+permissions:
+  contents: write
+
+concurrency:
+  group: robot
+  cancel-in-progress: false
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Buscar eventos
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: python quehay_robot.py
+      - name: Guardar resultados
+        if: always()
+        run: |
+          git config user.name "robot-quehay"
+          git config user.email "robot-quehay@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Eventos actualizados"
+          git push
