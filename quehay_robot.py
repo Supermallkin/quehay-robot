@@ -372,6 +372,7 @@ Reglas:
 - Si algo se repite cada semana (ej. "todos los sábados"), incluye solo la próxima fecha.
 - NO son eventos: reseñas o fotos de algo que ya pasó, noticias, accidentes, política, trámites, juntas, horarios y promociones permanentes de negocios, menús, misas y clases de rutina, días festivos sin actividad, ni frases generales como "actividades" o "te esperamos".
 - La descripción, el lema, la ubicación o los datos de contacto de una página o negocio no son un evento.
+- Las fechas del calendario por sí solas (Día de las Madres, Halloween, Día de Acción de Gracias, San Patricio, Semana Santa, Fiestas Patrias, Navidad) NO son eventos, ni tampoco avisos generales como "habrá cenas en varios restaurantes". Solo cuentan si el texto anuncia un acto concreto con su lugar u organizador.
 - Ciudad: San Carlos (Nuevo Guaymas) es una comunidad turística junto a Guaymas; aquí cuenta como ciudad aparte. Son de San Carlos lugares como la Marina San Carlos, el mirador, playa Algodones o el cerro Tetakawi. Son de Guaymas el malecón turístico, la Plaza de los Tres Presidentes, la Plaza 13 de Julio, el Auditorio Cívico Fray Ivo Toneck y Miramar. Si el evento es en otro municipio (Hermosillo, Ciudad Obregón, Álamos...), pon "Otra".
 - Si el texto está en inglés, traduce título y resumen al español; la "evidencia" se copia en el idioma original.
 - Si no hay ningún evento, devuelve {"eventos": []}."""
@@ -447,8 +448,55 @@ def _tokens(s):
     return {w for w in norm(s).split(" ") if len(w) > 3 and w not in PARAR}
 
 
+RE_HORA = re.compile(r"(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?")
+RELLENO_LUGAR = {"restaurant", "restaurante", "bar", "bistro", "grill", "cocina", "gallery", "galeria", "the", "and",
+                 "del", "los", "las", "club", "hotel", "plaza", "san", "carlos", "guaymas", "empalme", "sonora"}
+RELLENO_TITULO = PARAR | {"vivo", "live", "band", "banda", "noche", "musica", "show", "cena", "cenas", "celebracion",
+                          "celebraciones", "fiesta", "navidad", "nochebuena", "especial", "duo", "trio", "with"}
+
+
+def arreglar_hora(h):
+    """Deja las horas con el mismo formato: "5:00 pm a 8:00 pm"."""
+    h = re.sub(r"\s+", " ", str(h or "")).strip()
+    if not h or not re.search(r"\d", h):
+        return h
+    h = re.sub(r"(?i)\b([ap])\.?\s?m\.?(?![a-z])", lambda m: m.group(1).lower() + "m", h)
+    h = re.sub(r"(?i)(\d)\s*(am|pm)\b", r"\1 \2", h)
+    h = re.sub(r"\s*[–—-]\s*|\s+(?:to|hasta)\s+", " a ", h)
+    return h
+
+
+def minuto_inicio(h):
+    """Minuto del día en que empieza, o -1 si no se sabe."""
+    t = norm(h)
+    m = RE_HORA.search(t)
+    if not m:
+        return -1
+    hh, mm, ap = int(m.group(1)), int(m.group(2) or 0), m.group(3)
+    if not ap:                                              # "6:00 a 9:00 pm": la tarde vale para las dos
+        m2 = re.search(r"\b(am|pm)\b", t)
+        ap = m2.group(1) if m2 else ""
+    if ap == "pm" and hh < 12:
+        hh += 12
+    if ap == "am" and hh == 12:
+        hh = 0
+    return hh * 60 + mm if hh < 24 and mm < 60 else -1
+
+
+def _lugar(s):
+    return {w for w in norm(s).split(" ") if len(w) > 2 and w not in RELLENO_LUGAR}
+
+
+def lugar_parecido(a, b):
+    la, lb = _lugar(a), _lugar(b)
+    if not la or not lb:
+        return False
+    inter = len(la & lb)
+    return inter > 0 and (inter == min(len(la), len(lb)) or inter / len(la | lb) >= 0.5)
+
+
 def mismo(a, b):
-    """¿Son el mismo evento visto en dos fuentes? Mismo día y títulos muy parecidos, o mismo día, lugar y hora."""
+    """¿Son el mismo evento visto en dos fuentes (o dos veces en la misma)?"""
     if a.get("fecha") != b.get("fecha"):
         return False
     if clave(a) == clave(b):
@@ -462,9 +510,26 @@ def mismo(a, b):
         return True
     if inter >= 2 and inter == min(len(ta), len(tb)):
         return True
-    la, lb = norm(a.get("lugar", "")), norm(b.get("lugar", ""))
-    ha, hb = norm(a.get("hora", "")).replace(" ", ""), norm(b.get("hora", "")).replace(" ", "")
-    return bool(la) and la == lb and bool(ha) and ha == hb and j >= 0.34
+    if not lugar_parecido(a.get("lugar", ""), b.get("lugar", "")):
+        return False
+    # mismo día y mismo lugar: es el mismo si además comparte un nombre propio y no empieza a otra hora
+    if not (ta - RELLENO_TITULO) & (tb - RELLENO_TITULO):
+        return False
+    ha, hb = minuto_inicio(a.get("hora", "")), minuto_inicio(b.get("hora", ""))
+    return ha < 0 or hb < 0 or ha == hb
+
+
+RE_FESTIVO = re.compile(r"dia de (la|las) madres?|dia del padre|halloween|accion de gracias|thanksgiving|san patricio|"
+                        r"4 de julio|semana santa|dia de (los )?muertos|independencia|fiestas patrias|san valentin|"
+                        r"nochebuena|navidad|ano nuevo|fin de ano|super bowl")
+RE_LUGAR_VAGO = re.compile(r"^(restaurantes|varios|varias|diversos|negocios|bares|san carlos|guaymas|empalme|sonora)\b")
+
+
+def es_generico(e):
+    """Una fecha del calendario sin hora ni lugar concreto no es un evento al que se pueda ir."""
+    lugar = norm(e.get("lugar", ""))
+    vago = not lugar or bool(RE_LUGAR_VAGO.search(lugar))
+    return vago and minuto_inicio(e.get("hora", "")) < 0 and bool(RE_FESTIVO.search(norm(e.get("titulo", ""))))
 
 
 RE_DIA_MES = re.compile(r"lunes|martes|miercoles|jueves|viernes|sabado|domingo|monday|tuesday|wednesday|thursday|friday|"
@@ -539,7 +604,8 @@ def validar(resp, texto, fuente, url, ciudad_fuente="", enlaces=None, medios=Non
         cat = str(o.get("categoria") or "").strip()
         if cat not in CATEGORIAS:
             cat = "Otro"
-        e = {"titulo": titulo, "fecha": fecha, "fecha_fin": fin, "hora": limpio(o.get("hora"))[:40], "lugar": lugar,
+        e = {"titulo": titulo, "fecha": fecha, "fecha_fin": fin, "hora": arreglar_hora(limpio(o.get("hora")))[:40],
+             "lugar": lugar,
              "direccion": direc, "ciudad": ciudad, "costo": costo_valido(limpio(o.get("costo"))[:80], src),
              "resumen": resumen, "evidencia": str(o.get("evidencia") or "").strip()[:120], "categoria": cat,
              "fuente": fuente, "url": url}
@@ -550,6 +616,8 @@ def validar(resp, texto, fuente, url, ciudad_fuente="", enlaces=None, medios=Non
                 e["url"] = enlaces[ref - 1]
                 if medios and medios[ref - 1]:
                     e["fuente"] = medios[ref - 1]
+        if es_generico(e):
+            continue
         e["id"] = hash8(clave(e))
         sal.append(e)
     return sal
@@ -733,6 +801,23 @@ def fusionar(todos, hallados):
     return nuevos
 
 
+def depurar(todos):
+    """Repasa la lista guardada con las reglas actuales: horas parejas, fuera genéricos y fuera repetidos."""
+    limpios = []
+    for e in todos:
+        e["hora"] = arreglar_hora(e.get("hora", ""))[:40]
+        if es_generico(e):
+            continue
+        viejo = next((x for x in limpios if mismo(x, e)), None)
+        if viejo is None:
+            limpios.append(e)
+            continue
+        for k in ("hora", "lugar", "direccion", "costo", "resumen", "fecha_fin"):
+            if e.get(k) and not viejo.get(k):
+                viejo[k] = e[k]
+    return limpios
+
+
 def quitar_pasados(todos):
     d = hoy().isoformat()
     return [e for e in todos if (e.get("fecha_fin") or e.get("fecha") or "") >= d]
@@ -750,7 +835,7 @@ def main():
     fallidos.update(guardado.get("fallidos", {}))
     previo = {x["id"]: x for x in leer(ruta_estado, {}).get("fuentes", [])}
     antes = len(todos)
-    todos = quitar_pasados(todos)
+    todos = depurar(quitar_pasados(todos))
     log(f"Eventos guardados: {antes} (vigentes: {len(todos)}) | IA: {'sí' if LLAVE else 'NO (sin llave)'} | {MODELO}")
 
     fuentes_estado, nuevos_total = [], 0
