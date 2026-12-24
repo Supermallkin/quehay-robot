@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": 1798120827897,
+ "generado": 1798144963292,
  "eventos": [
   {
    "titulo": "Villa Navideña (Navidad del Pueblo)",
@@ -154,6 +154,23 @@
    "url": "https://whatsupsancarlos.com/newsletter",
    "id": "b5093cede9fe8810",
    "creado": 1797907694669
+  },
+  {
+   "titulo": "Desfile navideño de yates iluminados",
+   "fecha": "2026-12-24",
+   "fecha_fin": "",
+   "hora": "",
+   "lugar": "",
+   "direccion": "",
+   "ciudad": "San Carlos",
+   "costo": "",
+   "resumen": "Más de 30 yates iluminados participarán en un desfile navideño espectacular en San Carlos.",
+   "evidencia": "Más de 30 yates iluminarán San Carlos con desfile navideño espectacular",
+   "categoria": "Familiar",
+   "fuente": "Meganoticias.mx",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOekRVM05mN24xaFRUOENrZGVQRHhENS0ydmpSWnkwcTFiQTd0T1ZOUXNZSWd5UzY3b3oxWjVwNXhXYklXajJiTEIzVzV4dm1qSDc3XzNtYlVjS1JpT3p1OXhsOW96VVNsb2hOUElrU25yc1VwNkxWY1NHcXVhc3VzMFlvdjF3cjZSRnZyVDJzMEFNX1M1SmxGdm1UdTl6dEhBQlpTT0hRYzM2NEUxV19IcC1Kd2lHZFZhQk8tRkhqNFFxVFVXTEN1eFlPUWNTVUd3aHRz?oc=5",
+   "id": "c7e660eb76a0b97f",
+   "creado": 1798144963291
   },
   {
    "titulo": "Especiales de Nochebuena en Piccolo",
