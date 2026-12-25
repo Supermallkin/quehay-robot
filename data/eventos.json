@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": 1798144963292,
+ "generado": 1798162889165,
  "eventos": [
   {
    "titulo": "Villa Navideña (Navidad del Pueblo)",
@@ -188,6 +188,23 @@
    "url": "https://whatsupsancarlos.com/newsletter",
    "id": "a31e96b33a1dca02",
    "creado": 1798058617940
+  },
+  {
+   "titulo": "Cena navideña en el Mesón de Jesús",
+   "fecha": "2026-12-24",
+   "fecha_fin": "",
+   "hora": "19:00 horas",
+   "lugar": "Mesón de Jesús, Casa Franciscana Guaymas A.C.",
+   "direccion": "",
+   "ciudad": "Guaymas",
+   "costo": "",
+   "resumen": "Cena de Navidad abierta a todas las personas, con un mensaje de fraternidad, solidaridad y espíritu navideño.",
+   "evidencia": "la tarde de hoy",
+   "categoria": "Comida",
+   "fuente": "Tribuna",
+   "url": "https://tribuna.com.mx/sonora/guaymas/2026/12/24/meson-de-jesus-ofrecera-cena-navidena-a-todas-las-personas-que-deseen-compartir_739600/",
+   "id": "b16091b7546595b1",
+   "creado": 1798162889163
   },
   {
    "titulo": "Guajira Son en vivo",
