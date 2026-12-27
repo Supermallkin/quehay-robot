@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": 1798379244604,
+ "generado": 1798403901472,
  "eventos": [
   {
    "titulo": "Villa Navideña (Navidad del Pueblo)",
@@ -496,23 +496,6 @@
    "creado": 1797907630008
   },
   {
-   "titulo": "Villa Navideña de Guaymas",
-   "fecha": "2027-01-01",
-   "fecha_fin": "2027-01-06",
-   "hora": "Lunes a viernes 5:00 pm a 9:00 pm; sábad",
-   "lugar": "Plaza Centenario",
-   "direccion": "Centro de Guaymas, frente a Plaza Tres Presidentes",
-   "ciudad": "Guaymas",
-   "costo": "Gratis",
-   "resumen": "Villa navideña con luces, piñatas y decoraciones festivas en el centro de Guaymas.",
-   "evidencia": "Jan 1–6 ## Guaymas Christmas Village (Villa Navideña) Through January 6, 2027",
-   "categoria": "Familiar",
-   "fuente": "What's Up San Carlos",
-   "url": "https://whatsupsancarlos.com/events-san-carlos/",
-   "id": "dbf27ee49f4bf02b",
-   "creado": 1797990156260
-  },
-  {
    "titulo": "Desfile de Pijamas",
    "fecha": "2027-01-01",
    "fecha_fin": "",
@@ -528,6 +511,40 @@
    "url": "https://whatsupsancarlos.com/events-san-carlos/",
    "id": "9a3df7e8fed62fb7",
    "creado": 1797907630008
+  },
+  {
+   "titulo": "Villa Navideña de Guaymas",
+   "fecha": "2027-01-01",
+   "fecha_fin": "2027-01-06",
+   "hora": "lunes a viernes 5:00 pm a 9:00 pm; sábad",
+   "lugar": "Plaza Centenario",
+   "direccion": "frente a la Plaza Tres Presidentes, centro de Guaymas",
+   "ciudad": "Guaymas",
+   "costo": "Gratis",
+   "resumen": "Villa navideña con luces brillantes, piñatas coloridas y decoraciones festivas.",
+   "evidencia": "Jan 1–6 ## Guaymas Christmas Village (Villa Navideña) Through January 6, 2027",
+   "categoria": "Familiar",
+   "fuente": "What's Up San Carlos",
+   "url": "https://whatsupsancarlos.com/events-san-carlos/",
+   "id": "dbf27ee49f4bf02b",
+   "creado": 1797990156260
+  },
+  {
+   "titulo": "The Peso Is Right",
+   "fecha": "2027-01-03",
+   "fecha_fin": "",
+   "hora": "5:00 pm a 7:00 pm",
+   "lugar": "Colibrí Restaurant & Bar",
+   "direccion": "",
+   "ciudad": "San Carlos",
+   "costo": "200 pesos por concursante",
+   "resumen": "Recaudación de fondos estilo programa de concursos a beneficio de perros callejeros de San Carlos, con premios. Puedes participar o animar a los concursantes.",
+   "evidencia": "Jan 3 ## The Peso Is Right 5:00pm–7:00pm",
+   "categoria": "Familiar",
+   "fuente": "What's Up San Carlos",
+   "url": "https://whatsupsancarlos.com/events-san-carlos/",
+   "id": "cef70ce189ddad41",
+   "creado": 1798403901470
   },
   {
    "titulo": "Día de los Reyes Magos en La Calaca",
@@ -550,12 +567,12 @@
    "titulo": "Audiciones y Ensayos de San Carlos Follies",
    "fecha": "2027-01-07",
    "fecha_fin": "2027-01-19",
-   "hora": "3:30 pm",
+   "hora": "3:30 pm (audiciones)",
    "lugar": "El Mar Restaurant Theater",
    "direccion": "",
    "ciudad": "San Carlos",
    "costo": "",
-   "resumen": "Audiciones para el espectáculo musical de variedades a beneficio de SBPA San Carlos. Se buscan cantantes, bailarines, músicos, comediantes, imitadores, magos y presentadores; no se requiere experiencia.",
+   "resumen": "Audiciones para el espectáculo de comedia musical y variedades a beneficio de SBPA San Carlos. Se buscan cantantes, bailarines, músicos, comediantes, imitadores, magos y presentadores; no se requiere experiencia y también se necesitan voluntarios.",
    "evidencia": "Jan 7, 12 & 19",
    "categoria": "Cultura",
    "fuente": "What's Up San Carlos",
