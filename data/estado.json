@@ -1,7 +1,7 @@
 {
- "revisado": 1798335369666,
- "revisado_txt": "2026-12-26 18:36",
- "eventos": 96,
+ "revisado": 1798379255876,
+ "revisado_txt": "2026-12-27 06:47",
+ "eventos": 65,
  "nuevos": 0,
  "con_ia": true,
  "fuentes": [
@@ -11,7 +11,7 @@
    "url": "https://whatsupsancarlos.com/events-san-carlos/",
    "ciudad": "San Carlos",
    "activa": true,
-   "ok": 1798335363901,
+   "ok": 1798379244603,
    "error": "",
    "fallos": 0,
    "hallados": 0,
@@ -23,7 +23,7 @@
    "url": "https://whatsupsancarlos.com/newsletter",
    "ciudad": "San Carlos",
    "activa": true,
-   "ok": 1798335364985,
+   "ok": 1798379247332,
    "error": "",
    "fallos": 0,
    "hallados": 0,
@@ -35,11 +35,11 @@
    "url": "https://tribuna.com.mx/seccion/sonora/guaymas/feed/",
    "ciudad": "",
    "activa": true,
-   "ok": 1798335366072,
+   "ok": 1798379247493,
    "error": "",
    "fallos": 0,
    "hallados": 0,
-   "leidos": 1
+   "leidos": 0
   },
   {
    "id": "expreso",
@@ -47,11 +47,11 @@
    "url": "https://www.expreso.com.mx/feed/noticias.xml",
    "ciudad": "",
    "activa": true,
-   "ok": 1798335366134,
+   "ok": 1798379250843,
    "error": "",
    "fallos": 0,
    "hallados": 0,
-   "leidos": 0
+   "leidos": 1
   },
   {
    "id": "imparcial",
@@ -59,7 +59,7 @@
    "url": "https://www.elimparcial.com/rss/feed.xml",
    "ciudad": "",
    "activa": true,
-   "ok": 1798335367134,
+   "ok": 1798379251394,
    "error": "",
    "fallos": 0,
    "hallados": 0,
@@ -71,11 +71,11 @@
    "url": "https://news.google.com/rss/search?q=Guaymas+(kerm%C3%A9s+OR+festival+OR+bazar+OR+concierto+OR+posada+OR+feria+OR+desfile+OR+invitan)+when:14d&hl=es-419&gl=MX&ceid=MX:es-419",
    "ciudad": "",
    "activa": true,
-   "ok": 1798335367492,
+   "ok": 1798379252677,
    "error": "",
    "fallos": 0,
    "hallados": 0,
-   "leidos": 0
+   "leidos": 1
   },
   {
    "id": "gn-empalme",
@@ -83,7 +83,7 @@
    "url": "https://news.google.com/rss/search?q=Empalme+Sonora+(kerm%C3%A9s+OR+festival+OR+bazar+OR+concierto+OR+posada+OR+feria+OR+desfile+OR+invitan)+when:14d&hl=es-419&gl=MX&ceid=MX:es-419",
    "ciudad": "",
    "activa": true,
-   "ok": 1798335367766,
+   "ok": 1798379252919,
    "error": "",
    "fallos": 0,
    "hallados": 0,
@@ -95,7 +95,7 @@
    "url": "https://news.google.com/rss/search?q=%22San+Carlos%22+Sonora+(kerm%C3%A9s+OR+festival+OR+bazar+OR+concierto+OR+posada+OR+feria+OR+desfile+OR+invitan)+when:14d&hl=es-419&gl=MX&ceid=MX:es-419",
    "ciudad": "",
    "activa": true,
-   "ok": 1798335368053,
+   "ok": 1798379253148,
    "error": "",
    "fallos": 0,
    "hallados": 0,
@@ -107,7 +107,7 @@
    "url": "https://www.bing.com/news/search?q=Guaymas+(kerm%C3%A9s+OR+festival+OR+bazar+OR+concierto+OR+posada+OR+feria+OR+desfile)&format=rss&setlang=es-MX&cc=MX",
    "ciudad": "",
    "activa": true,
-   "ok": 1798335368227,
+   "ok": 1798379253418,
    "error": "",
    "fallos": 0,
    "hallados": 0,
@@ -119,11 +119,11 @@
    "url": "https://www.bing.com/news/search?q=Empalme+Sonora+(kerm%C3%A9s+OR+festival+OR+bazar+OR+concierto+OR+posada+OR+feria+OR+desfile)&format=rss&setlang=es-MX&cc=MX",
    "ciudad": "",
    "activa": true,
-   "ok": 1798335368425,
+   "ok": 1798379254638,
    "error": "",
    "fallos": 0,
    "hallados": 0,
-   "leidos": 0
+   "leidos": 1
   },
   {
    "id": "bing-sancarlos",
@@ -131,7 +131,7 @@
    "url": "https://www.bing.com/news/search?q=%22San+Carlos%22+Sonora+(kerm%C3%A9s+OR+festival+OR+bazar+OR+concierto+OR+posada+OR+feria+OR+desfile)&format=rss&setlang=es-MX&cc=MX",
    "ciudad": "",
    "activa": true,
-   "ok": 1798335369665,
+   "ok": 1798379255872,
    "error": "",
    "fallos": 0,
    "hallados": 0,
@@ -140,8 +140,8 @@
  ],
  "errores": [],
  "consumo": {
-  "consultas": 2,
-  "tokens_entrada": 2550,
-  "tokens_salida": 12
+  "consultas": 4,
+  "tokens_entrada": 5538,
+  "tokens_salida": 24
  }
 }
