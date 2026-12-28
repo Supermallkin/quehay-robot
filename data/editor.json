@@ -2,38 +2,6 @@
  "version": 1,
  "eventos": [
   {
-   "titulo": "Cena de Navidad",
-   "fecha": "2026-12-25",
-   "fecha_fin": "2026-12-25",
-   "hora": "2:00 pm",
-   "lugar": "San Carlos Yacht Club",
-   "direccion": "",
-   "ciudad": "San Carlos",
-   "costo": "500 pesos",
-   "resumen": "Cena comunitaria de Navidad anual. Se puede asistir a través de Barracuda Bob’s o Castaway Kids Thrift Store, beneficiando a Castaway Kids. Se pide traer un aperitivo o postre para compartir.",
-   "evidencia": "Dec 25",
-   "categoria": "Familiar",
-   "fuente": "What's Up San Carlos (eventos)",
-   "url": "https:\/\/whatsupsancarlos.com\/events-san-carlos\/",
-   "id": "cef2314b9247eb89"
-  },
-  {
-   "titulo": "The Peso Is Right",
-   "fecha": "2026-12-27",
-   "fecha_fin": "2026-12-27",
-   "hora": "5:00 pm",
-   "lugar": "Colibrí Restaurant & Bar",
-   "direccion": "",
-   "ciudad": "San Carlos",
-   "costo": "200 pesos",
-   "resumen": "Un evento estilo juego que beneficia a perros callejeros en San Carlos. Hay oportunidad de participar y ganar premios.",
-   "evidencia": "Dec 27",
-   "categoria": "Venta",
-   "fuente": "What's Up San Carlos (eventos)",
-   "url": "https:\/\/whatsupsancarlos.com\/events-san-carlos\/",
-   "id": "4912fdb2b728dacf"
-  },
-  {
    "titulo": "Fiestas de Año Nuevo",
    "fecha": "2026-12-31",
    "fecha_fin": "2027-01-01",
@@ -103,5 +71,5 @@
   "whatsapp": "",
   "correo": ""
  },
- "actualizado": 1797912171721
+ "actualizado": 1798491093352
 }
