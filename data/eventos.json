@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": 1798811802689,
+ "generado": 1798836066478,
  "eventos": [
   {
    "titulo": "Villa Navideña (Navidad del Pueblo)",
@@ -188,6 +188,23 @@
    "url": "https://whatsupsancarlos.com/events-san-carlos/",
    "id": "cef70ce189ddad41",
    "creado": 1798403901470
+  },
+  {
+   "titulo": "Llegada del crucero Emerald Princess",
+   "fecha": "2027-01-04",
+   "fecha_fin": "",
+   "hora": "",
+   "lugar": "",
+   "direccion": "",
+   "ciudad": "Guaymas",
+   "costo": "",
+   "resumen": "Arribo del crucero Emerald Princess, de Princess Cruises, con capacidad para poco más de 3 mil pasajeros y mil 200 tripulantes; será el primer crucero en llegar en el nuevo año.",
+   "evidencia": "el 4 de enero",
+   "categoria": "Otro",
+   "fuente": "Expreso",
+   "url": "https://www.expreso.com.mx/noticias/sonora/crucero-emerald-princess-llega-a-guaymas-el-4-de-enero/271467",
+   "id": "a8b4e2bb9f649a54",
+   "creado": 1798836066476
   },
   {
    "titulo": "Día de los Reyes Magos en La Calaca",
